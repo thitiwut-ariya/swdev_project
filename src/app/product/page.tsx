@@ -22,7 +22,7 @@ export default async function ProductPage() {
                 hover:bg-orange-500 hover:-translate-y-1 hover:scale-105 dark:bg-blue-600 dark:hover:bg-sky-500">Search</button>
                 {(!session || !session?.user.token) ? <div className="px-5 py-3 ml-auto mr-8"></div> : <AddProductButton token={session?.user.token} />}
             </div>
-            <Suspense fallback={<p>Loading . . . <LinearProgress /></p>}>
+            <Suspense fallback={<p className="text-xl text-center">Loading . . . <LinearProgress /></p>}>
                 <ProductGrid productJson={products} />
             </Suspense>
 

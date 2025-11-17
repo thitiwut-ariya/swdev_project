@@ -2,6 +2,7 @@
 import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
@@ -18,6 +19,7 @@ export default function LoginPage() {
 
     const handleLogin = async () => {
         if (!email || !password) {
+            toast.error("Please fill out every field.")
             setError("Please fill out every field.")
             return
         }
@@ -37,8 +39,8 @@ export default function LoginPage() {
 
     return (
         <main className="bg-slate-50 dark:bg-gray-900 mt-18 h-[120vh]">
-            {error && <p className="text-red-500 dark:text-red-400 mb-2 text-center text-lg">{error}</p>}
-            <div className="w-[30%] mx-auto pt-8">
+            {error && <p className="text-red-500 dark:text-red-400 pt-8 text-center text-lg">{error}</p>}
+            <div className="w-[30%] mx-auto pt-4">
                 <h1 className="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">Login</h1>
 
                 <input

@@ -3,6 +3,7 @@
 import addProduct from "@/libs/products/addProduct";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function AddProductButton({ token }: { token: string }) {
     const [showModal, setShowModal] = useState(false);
@@ -36,7 +37,9 @@ export default function AddProductButton({ token }: { token: string }) {
 
         setShowModal(false);
 
-        if (!!res) router.refresh()
+        if (!res) return;
+        router.refresh();
+        toast.success("Product added succesfully");
     };
 
     return (
