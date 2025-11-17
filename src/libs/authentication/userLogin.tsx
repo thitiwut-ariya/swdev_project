@@ -9,7 +9,6 @@ export default async function userLogin(userEmail: string, userPassword: string)
             email: userEmail,
             password: userPassword
         }),
-        credentials: "include"
     })
 
     if (!response.ok) {

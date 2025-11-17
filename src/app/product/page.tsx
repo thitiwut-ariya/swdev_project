@@ -1,6 +1,6 @@
 import AddProductButton from "@/components/AddProductButton";
 import ProductGrid from "@/components/ProductGrid";
-import getProducts from "@/libs/getProducts";
+import getProducts from "@/libs/products/getProducts";
 import { LinearProgress } from "@mui/material";
 import { getServerSession } from "next-auth";
 import { Suspense } from "react";

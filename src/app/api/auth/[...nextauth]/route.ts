@@ -1,4 +1,4 @@
-import userLogin from "@/libs/userLogin";
+import userLogin from "@/libs/authentication/userLogin";
 import NextAuth, { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 

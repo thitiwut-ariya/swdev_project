@@ -1,5 +1,5 @@
 "use client"
-import userRegister from "@/libs/userRegister";
+import userRegister from "@/libs/authentication/userRegister";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";

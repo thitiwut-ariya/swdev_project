@@ -1,6 +1,6 @@
 "use client";
 
-import addProduct from "@/libs/addProduct";
+import addProduct from "@/libs/products/addProduct";
 import { useState } from "react";
 
 export default function AddProductButton({ token }: { token: string }) {
