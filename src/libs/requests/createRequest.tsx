@@ -1,6 +1,5 @@
-export default async function createRequest(inputForm: {
-    transactionDate: string, transactionType: string, itemAmount: number, productId: string
-}, token: string
+export default async function createRequest(transactionDate: string, transactionType: string, itemAmount: number,
+    productId: string, token: string
 ) {
 
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/requests`, {
@@ -10,10 +9,10 @@ export default async function createRequest(inputForm: {
             authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-            transactionDate: inputForm.transactionDate,
-            transactionType: inputForm.transactionType,
-            itemAmount: inputForm.itemAmount,
-            product_id: inputForm.productId
+            transactionDate: transactionDate,
+            transactionType: transactionType,
+            itemAmount: itemAmount,
+            product_id: productId
         }),
     })
 

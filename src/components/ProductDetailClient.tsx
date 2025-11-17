@@ -167,10 +167,6 @@ export default function ProductDetailClient({ product, isAdmin, token }: { produ
                 <div className="text-sm text-gray-500 dark:text-gray-400">Price</div>
                 <div className="font-bold text-lg text-gray-900 dark:text-gray-100">{displayPrice} ฿</div>
               </div>
-              <div className="flex gap-3">
-                {/* <button onClick={() => onRequest ? onRequest(product) : alert("Requested (demo)")} className="px-4 py-2 rounded-full bg-white border border-gray-200 dark:bg-gray-700">Request</button>
-                            <button onClick={() => onAdd ? onAdd(product) : alert("Added (demo)")} className="px-4 py-2 rounded-full bg-amber-600 text-white">Add</button> */}
-              </div>
             </div>
           </motion.div>
 

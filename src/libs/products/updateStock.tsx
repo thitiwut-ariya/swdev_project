@@ -1,4 +1,4 @@
-export default async function updateProduct(id: string, stockQuantity: number, token: string) {
+export default async function updateStock(id: string, stockQuantity: number, token: string) {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/products/${id}/stock`, {
         method: "PUT",
         headers: {
