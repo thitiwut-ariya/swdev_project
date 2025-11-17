@@ -1,10 +1,12 @@
 "use client";
 
 import addProduct from "@/libs/products/addProduct";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function AddProductButton({ token }: { token: string }) {
     const [showModal, setShowModal] = useState(false);
+    const router = useRouter()
 
     const [form, setForm] = useState({
         name: "",
@@ -28,11 +30,13 @@ export default function AddProductButton({ token }: { token: string }) {
     };
 
     const handleSubmit = () => {
-        addProduct(form, token)
+        const res = addProduct(form, token)
 
         console.log("Product Submitted:", form);
 
         setShowModal(false);
+
+        if (!!res) router.refresh()
     };
 
     return (
