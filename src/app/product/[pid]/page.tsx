@@ -8,7 +8,7 @@ export default async function ProductDetailPage({ params }: { params: { pid: str
 
   const product = await getProductById(await params.pid)
   const session = await getServerSession(authOptions)
-  if (!session) return;
+  if (!session) return <ProductDetailClient product={product.data} isAdmin={false} token={""} />;
   const user = await getUser(session?.user.token)
 
   return <ProductDetailClient product={product.data} isAdmin={user.data.role === "admin"} token={session?.user.token} />;

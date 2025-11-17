@@ -139,13 +139,13 @@ export default function ProductDetailClient({ product, isAdmin, token }: { produ
                     <EditProductButton token={token} id={product.id} />
                   )}
 
-                  <motion.button
+                  {token !== "" && <motion.button
                     whileTap={{ scale: 0.98 }}
                     whileHover={{ translateY: -3 }}
                     className="rounded-2xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 dark:text-white px-6 py-3 font-medium"
                   >
                     Request Stock
-                  </motion.button>
+                  </motion.button>}
                 </div>
 
                 <div className="text-right text-sm text-gray-500 dark:text-gray-400">
