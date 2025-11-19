@@ -1,4 +1,5 @@
 "use client"
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import userRegister from "@/libs/authentication/userRegister";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { signIn, useSession } from "next-auth/react";
@@ -77,6 +78,9 @@ export default function RegisterPage() {
                         onChange={(e) => setRole(e.target.value)}
                         displayEmpty
                         className="border border-gray-400 dark:border-gray-300 rounded-lg"
+                        IconComponent={() => (
+                            <KeyboardArrowDownIcon className="text-amber-500 dark:text-cyan-500" />
+                        )}
                     >
                         <MenuItem value="" disabled>
                             <div className="text-gray-400 dark:text-gray-500">Select Role</div>

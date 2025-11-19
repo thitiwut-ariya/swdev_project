@@ -5,9 +5,9 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "../../interfaces";
 import EditProductButton from "./EditProductButton";
-import AddRequestButton from "./AddRequestButton";
+import RequestStockButton from "./RequestStockButton";
 
-export default function ProductDetailClient({ product, isAdmin, token }: { product: Product, isAdmin: boolean, token: string }) {
+export default function ProductDetailClient({ product, isAdmin, isStaff, token }: { product: Product, isAdmin: boolean, isStaff: boolean, token: string }) {
   // Lightbox / modal state
   const [isOpen, setIsOpen] = useState(false);
 
@@ -141,15 +141,13 @@ export default function ProductDetailClient({ product, isAdmin, token }: { produ
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-                <div className="flex gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex">
                   {isAdmin && (
-                    <EditProductButton token={token} id={product.id} />
+                    <EditProductButton token={token} product={product} />
                   )}
 
-                  {(!isAdmin && token !== "") && 
-                  <AddRequestButton token={token} productId={product.id} productAmount={product.stockQuantity} />
-                  }
+                  {token !== "" && isStaff && <RequestStockButton token={token} id={product.id} stock={product.stockQuantity} />}
                 </div>
 
                 <div className="text-right text-sm text-gray-500 dark:text-gray-400">

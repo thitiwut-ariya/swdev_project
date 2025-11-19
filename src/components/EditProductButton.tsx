@@ -1,59 +1,26 @@
 "use client";
 
 import updateProduct from "@/libs/products/updateProduct";
-import getProductById from "@/libs/products/getProductById";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Product } from "../../interfaces";
 
-export default function EditProductButton({ token, id }: { token: string, id: string }) {
+export default function EditProductButton({ token, product }: { token: string, product: Product }) {
     const [showModal, setShowModal] = useState(false);
-    const [productData, setProductData] = useState<Product | null>(null);
-    const [loading, setLoading] = useState(false);
     const router = useRouter();
 
     const [form, setForm] = useState({
-        name: "",
-        sku: "",
-        description: "",
-        category: "",
-        price: 0,
-        stockQuantity: 0,
-        unit: "",
-        picture: "",
+        name: product.name,
+        sku: product.sku,
+        description: product.description,
+        category: product.category,
+        price: product.price,
+        stockQuantity: product.stockQuantity,
+        unit: product.unit,
+        picture: product.picture,
         isActive: true,
     });
-
-    // Fetch product data when modal opens
-    useEffect(() => {
-        if (showModal && !productData) {
-            setLoading(true);
-            getProductById(id)
-                .then((data) => {
-                    const product = data.data; // Assuming API returns { success, count, data }
-                    setProductData(product);
-                    // Set form with fetched data
-                    setForm({
-                        name: product.name,
-                        sku: product.sku,
-                        description: product.description,
-                        category: product.category,
-                        price: product.price,
-                        stockQuantity: product.stockQuantity,
-                        unit: product.unit,
-                        picture: product.picture,
-                        isActive: product.isActive,
-                    });
-                    setLoading(false);
-                })
-                .catch((error) => {
-                    console.error("Error fetching product:", error);
-                    toast.error("Failed to load product data");
-                    setLoading(false);
-                });
-        }
-    }, [showModal, id, productData]);
 
     const handleChange = (e: any) => {
         const { name, value, type, checked } = e.target;
@@ -66,7 +33,7 @@ export default function EditProductButton({ token, id }: { token: string, id: st
 
     const handleSubmit = async () => {
         try {
-            await updateProduct(id, form, token);
+            await updateProduct(product.id, form, token);
             console.log("Product Submitted:", form);
             setShowModal(false);
             router.refresh();
@@ -80,8 +47,8 @@ export default function EditProductButton({ token, id }: { token: string, id: st
     return (
         <>
             {/* EDIT BUTTON */}
-            <button 
-                onClick={() => setShowModal(true)} 
+            <button
+                onClick={() => setShowModal(true)}
                 className="rounded-2xl bg-amber-500 dark:bg-cyan-500 px-5 py-3 ml-auto mr-8 text-white text-xl 
                 delay-50 duration-300 ease-in-out hover:bg-orange-500 dark:hover:bg-blue-500 hover:-translate-y-1 hover:scale-105"
             >
@@ -97,104 +64,43 @@ export default function EditProductButton({ token, id }: { token: string, id: st
                             Edit Product
                         </h2>
 
-                        {loading ? (
-                            <div className="text-center py-8 text-gray-600 dark:text-gray-400">
-                                Loading product data...
-                            </div>
-                        ) : (
-                            <>
-                                <div className="grid grid-cols-1 gap-4 max-h-[70vh] overflow-y-auto pr-2 pt-1">
-                                    <input 
-                                        name="name" 
-                                        value={form.name}
-                                        placeholder="Product Name" 
-                                        className={inputStyle} 
-                                        onChange={handleChange} 
-                                    />
-                                    <input 
-                                        name="sku" 
-                                        value={form.sku}
-                                        placeholder="SKU" 
-                                        className={inputStyle} 
-                                        onChange={handleChange} 
-                                    />
-                                    <textarea 
-                                        name="description" 
-                                        value={form.description}
-                                        placeholder="Description" 
-                                        className={inputStyle} 
-                                        onChange={handleChange} 
-                                    />
-                                    <input 
-                                        name="category" 
-                                        value={form.category}
-                                        placeholder="Category" 
-                                        className={inputStyle} 
-                                        onChange={handleChange} 
-                                    />
-                                    <input 
-                                        name="price" 
-                                        type="number" 
-                                        value={form.price}
-                                        placeholder="Price" 
-                                        className={inputStyle} 
-                                        onChange={handleChange} 
-                                    />
-                                    <input 
-                                        name="stockQuantity" 
-                                        type="number" 
-                                        value={form.stockQuantity}
-                                        placeholder="Stock Quantity" 
-                                        className={inputStyle}
-                                        onChange={handleChange} 
-                                    />
-                                    <input 
-                                        name="unit" 
-                                        value={form.unit}
-                                        placeholder="Unit (piece, pack, box, etc.)" 
-                                        className={inputStyle} 
-                                        onChange={handleChange} 
-                                    />
-                                    <input 
-                                        name="picture" 
-                                        value={form.picture}
-                                        placeholder="Image URL" 
-                                        className={inputStyle} 
-                                        onChange={handleChange} 
-                                    />
-                                    <label className="flex items-center gap-2">
-                                        <input 
-                                            type="checkbox" 
-                                            name="isActive" 
-                                            checked={form.isActive}
-                                            onChange={handleChange} 
-                                        />
-                                        <span className="text-gray-800 dark:text-gray-300">Active Product</span>
-                                    </label>
-                                </div>
+                        <div className="grid grid-cols-1 gap-4 max-h-[70vh] overflow-y-auto pr-2 pt-1">
+                            <input name="name" value={form.name} placeholder="Product Name" className={inputStyle} onChange={handleChange} />
+                            <input name="sku" value={form.sku} placeholder="SKU" className={inputStyle} onChange={handleChange} />
+                            <textarea name="description" value={form.category} placeholder="Description" className={inputStyle} onChange={handleChange} />
+                            <input name="category" value={form.category} placeholder="Category" className={inputStyle} onChange={handleChange} />
+                            <input name="price" type="number" value={form.price} placeholder="Price" className={inputStyle} onChange={handleChange} />
+                            <input name="stockQuantity" type="number" value={form.stockQuantity} placeholder="Stock Quantity" className={inputStyle}
+                                onChange={handleChange} />
+                            <input name="unit" value={form.unit} placeholder="Unit (piece, pack, box, etc.)" className={inputStyle} onChange={handleChange} />
+                            <input name="picture" value={form.picture} placeholder="Image URL" className={inputStyle} onChange={handleChange} />
+                            <label className="flex items-center gap-2"> <input type="checkbox" name="isActive" checked={form.isActive}
+                                onChange={handleChange} />
+                                <span className="text-gray-800 dark:text-gray-300">Active Product</span>
+                            </label>
+                        </div>
 
-                                {/* BUTTONS */}
-                                <div className="flex justify-end gap-4 mt-6">
-                                    <button 
-                                        onClick={() => setShowModal(false)} 
-                                        className="px-5 py-2 rounded-xl bg-gray-500 
+                        {/* BUTTONS */}
+                        <div className="flex justify-end gap-4 mt-6">
+                            <button
+                                onClick={() => setShowModal(false)}
+                                className="px-5 py-2 rounded-xl bg-gray-500 
                                         text-white dark:text-white hover:bg-red-500"
-                                    >
-                                        Cancel
-                                    </button>
+                            >
+                                Cancel
+                            </button>
 
-                                    <button 
-                                        onClick={handleSubmit} 
-                                        className="px-5 py-2 rounded-xl bg-amber-500 dark:bg-cyan-500 
+                            <button
+                                onClick={handleSubmit}
+                                className="px-5 py-2 rounded-xl bg-amber-500 dark:bg-cyan-500 
                                         hover:bg-amber-600 dark:hover:bg-cyan-400 text-white font-semibold"
-                                    >
-                                        Save
-                                    </button>
-                                </div>
-                            </>
-                        )}
+                            >
+                                Save
+                            </button>
+                        </div>
                     </div>
                 </div>
+
             )}
         </>
     );
