@@ -1,8 +1,8 @@
 "use client"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import userRegister from "@/libs/authentication/userRegister";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
-import { signIn, useSession } from "next-auth/react";
+import { FormControl, MenuItem, Select } from "@mui/material";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";

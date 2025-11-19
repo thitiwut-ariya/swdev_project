@@ -1,7 +1,6 @@
 "use client"
 import { motion } from "framer-motion";
-import { EnvelopeIcon, LockClosedIcon, PhoneIcon, ShieldCheckIcon, UserIcon } from "@heroicons/react/24/solid";
-import { useEffect, useState } from "react";
+import { EnvelopeIcon, PhoneIcon, ShieldCheckIcon, UserIcon } from "@heroicons/react/24/solid";
 
 export default function ProfileDetailClient({ name, email, tel, role }: {
   name: string, email: string, tel: string, role: string

@@ -1,5 +1,4 @@
 import { ArchiveBoxIcon, ClipboardDocumentListIcon, RocketLaunchIcon, StarIcon, UsersIcon } from "@heroicons/react/24/solid";
-import Image from "next/image";
 import Link from "next/link";
 
 export default function Home() {
