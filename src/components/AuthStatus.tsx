@@ -4,7 +4,7 @@ import { useSession, signIn, signOut } from "next-auth/react";
 export default function AuthStatus({ className }: { className?: string }) {
   const { data: session, status } = useSession();
 
-  const baseClasses = "font-medium text-amber-500 dark:text-cyan-500 text-xl w-[100px] text-center my-auto mx-8 hover:font-bold hover:text-amber-600 dark:hover:text-cyan-400";
+  const baseClasses = "font-medium text-amber-500 dark:text-cyan-500 text-xs sm:text-base md:text-lg lg:text-xl text-center hover:font-bold hover:text-amber-600 dark:hover:text-cyan-400 flex-shrink-0 px-1 sm:px-2 md:px-3";
 
   if (status === "loading") {
     return <div className={`${className ?? ""} ${baseClasses}`}>...</div>;
@@ -14,7 +14,7 @@ export default function AuthStatus({ className }: { className?: string }) {
     return (
       <button
         onClick={() => signOut({ callbackUrl: "/" })}
-        className={`${className ?? ""} ${baseClasses} ml-auto`}
+        className={`${className ?? ""} ${baseClasses}`}
       >
         Logout
       </button>
@@ -24,7 +24,7 @@ export default function AuthStatus({ className }: { className?: string }) {
   return (
     <button
       onClick={() => signIn()}
-      className={`${className ?? ""} ${baseClasses} ml-auto`}
+      className={`${className ?? ""} ${baseClasses}`}
     >
       Login
     </button>

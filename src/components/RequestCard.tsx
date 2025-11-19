@@ -40,8 +40,8 @@ export default function RequestCard({ request, product, token }: RequestCardProp
 
     return (
         <div className={`rounded-3xl p-6 shadow-lg relative ${isStockOut
-            ? 'bg-gradient-to-br from-red-300 to-red-400'
-            : 'bg-gradient-to-br from-green-300 to-green-400'
+            ? 'bg-gradient-to-br from-orange-300 to-pink-400 dark:from-purple-300 dark:to-pink-400'
+            : 'bg-gradient-to-br from-green-300 to-green-400 dark:from-green-300 dark:to-blue-500'
             }`}>
             {/* Stock Type Badge */}
             <div className="absolute top-6 right-6">
