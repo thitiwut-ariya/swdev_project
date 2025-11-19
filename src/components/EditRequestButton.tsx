@@ -29,13 +29,23 @@ export default function EditRequestButton({ requestId, initialData, token, produ
         productId: initialData.productId,
     });
 
-    const handleChange = (e: any) => {
-        const { name, value } = e.target;
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    ) => {
+        const target = e.target;
+        const name = target.name;
+        let value: string | number = target.value;
+
+        if (name === "itemAmount") {
+            value = Number(target.value);
+        }
+
         setForm((prev) => ({
             ...prev,
-            [name]: name === "itemAmount" ? Number(value) : value,
+            [name]: value,
         }));
     };
+
 
     const handleSubmit = async () => {
         if (form.itemAmount <= 0) {

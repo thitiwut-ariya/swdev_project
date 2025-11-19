@@ -2,6 +2,14 @@ import userLogin from "@/libs/authentication/userLogin";
 import NextAuth, { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
+function sanitizeUser<T extends Record<string, any>>(user: T): T {
+  const sanitized: Record<string, any> = {};
+  for (const key in user) {
+    sanitized[key] = user[key] ?? (typeof user[key] === "string" ? "" : user[key]);
+  }
+  return sanitized as T;
+}
+
 export const authOptions: AuthOptions = {
   providers: [
     CredentialsProvider({
@@ -32,10 +40,30 @@ export const authOptions: AuthOptions = {
   session: { strategy: "jwt" },
   callbacks: {
     async jwt({ token, user }) {
-      return { ...token, ...user };
+      if (user) {
+        // only assign if the property exists
+        const u = user as Partial<{ _id: string; name: string; email: string; role: string; token: string; picture?: string }>;
+        token = {
+          ...token,
+          _id: u._id ?? "",
+          name: u.name ?? "",
+          email: u.email ?? "",
+          role: u.role ?? "user",
+          token: u.token ?? "",
+          picture: u.picture,
+        };
+      }
+      return token;
     },
-    async session({ session, token, user }) {
-      session.user = token as any;
+
+    async session({ session, token }) {
+      session.user = {
+        _id: token._id as string,
+        name: token.name as string,
+        email: token.email as string,
+        role: token.role as string,
+        token: token.token as string,
+      };
       return session;
     },
   },

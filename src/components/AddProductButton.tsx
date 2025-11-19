@@ -21,12 +21,26 @@ export default function AddProductButton({ token }: { token: string }) {
         isActive: true,
     });
 
-    const handleChange = (e: any) => {
-        const { name, value, type, checked } = e.target;
+    const handleChange = (
+        e: React.ChangeEvent<
+            HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >
+    ) => {
+        const target = e.target;
+        const name = target.name;
+
+        let value: string | number | boolean = target.value;
+
+        if (target instanceof HTMLInputElement && target.type === "checkbox") {
+            value = target.checked;
+        } else if (target instanceof HTMLInputElement && target.type === "number") {
+            const parsed = target.value === "" ? "" : Number(target.value);
+            value = parsed;
+        }
 
         setForm((prev) => ({
             ...prev,
-            [name]: type === "checkbox" ? checked : value,
+            [name]: value,
         }));
     };
 

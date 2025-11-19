@@ -63,7 +63,7 @@ export default function Home() {
         <div className="max-w-3xl w-full bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-200 dark:border-gray-700 p-8">
           <div className="flex items-center justify-center gap-2 mb-4">
             <RocketLaunchIcon className="w-6 h-6 text-amber-600 dark:text-cyan-400" />
-            <h2 className="text-2xl font-bold text-amber-700 dark:text-cyan-300">What's New</h2>
+            <h2 className="text-2xl font-bold text-amber-700 dark:text-cyan-300">What&apos;s New</h2>
           </div>
 
 

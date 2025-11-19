@@ -22,12 +22,23 @@ export default function EditProductButton({ token, product }: { token: string, p
         isActive: true,
     });
 
-    const handleChange = (e: any) => {
-        const { name, value, type, checked } = e.target;
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    ) => {
+        const target = e.target;
+        const name = target.name;
+
+        let value: string | number | boolean = target.value;
+
+        if (target instanceof HTMLInputElement && target.type === "checkbox") {
+            value = target.checked;
+        } else if (target instanceof HTMLInputElement && target.type === "number") {
+            value = target.value === "" ? 0 : Number(target.value);
+        }
 
         setForm((prev) => ({
             ...prev,
-            [name]: type === "checkbox" ? checked : value,
+            [name]: value,
         }));
     };
 

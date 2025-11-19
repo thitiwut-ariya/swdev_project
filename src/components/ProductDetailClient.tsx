@@ -186,7 +186,7 @@ export default function ProductDetailClient({ product, isAdmin, isStaff, token }
                   initial={{ scale: 0.9, y: 20 }}
                   animate={{ scale: 1, y: 0 }}
                   exit={{ scale: 0.95, y: 10 }}
-                  onClick={(e: { stopPropagation: () => any; }) => e.stopPropagation()}
+                  onClick={(e: React.MouseEvent<HTMLDivElement, MouseEvent>) => e.stopPropagation()}
                 >
                   <Image src={product.picture} alt={product.name} fill className="object-contain" />
                   <button aria-label="Close" onClick={() => setIsOpen(false)} className="absolute top-6 right-6 rounded-full bg-black/40 text-white p-2">✕</button>
