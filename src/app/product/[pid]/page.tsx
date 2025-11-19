@@ -12,7 +12,7 @@ export default async function ProductDetailPage({ params }: { params: { pid: str
   const session = await getServerSession(authOptions)
   if (!session) return (
     <Suspense fallback={<p className="text-xl text-center">Loading . . . <LinearProgress /></p>}>
-      <ProductDetailClient product={product.data} isAdmin={false} token={""} />
+      <ProductDetailClient product={product.data || 1234} isAdmin={false} token={""} />
     </Suspense>
   );
   const user = await getUser(session?.user.token)

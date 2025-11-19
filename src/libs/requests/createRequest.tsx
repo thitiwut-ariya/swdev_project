@@ -1,6 +1,12 @@
-export default async function createRequest(transactionDate: string, transactionType: string, itemAmount: number,
-    productId: string, token: string
+export default async function createRequest(
+    transactionType: string, 
+    itemAmount: number,
+    productId: string, 
+    token: string,
+    transactionDate?: string
 ) {
+    // Use provided date or default to today in YYYY-MM-DD format
+    const date = transactionDate || new Date().toISOString().split('T')[0];
 
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/requests`, {
         method: "POST",
@@ -9,7 +15,7 @@ export default async function createRequest(transactionDate: string, transaction
             authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-            transactionDate: transactionDate,
+            transactionDate: date,
             transactionType: transactionType,
             itemAmount: itemAmount,
             product_id: productId
