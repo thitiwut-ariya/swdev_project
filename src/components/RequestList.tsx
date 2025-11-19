@@ -47,7 +47,7 @@ export default function RequestsList({ token }: { token: string }) {
                 const productIds = [...new Set(fetchedRequests.map((req: Request) => req.product_id._id))];
 
                 // Fetch all products in parallel
-                const productPromises = productIds.map(id => getProductById(id));
+                const productPromises = productIds.filter((id): id is string => !!id).map(id => getProductById(id));
                 const productResults = await Promise.all(productPromises);
 
                 // Create a map of product ID to product data
@@ -93,11 +93,11 @@ export default function RequestsList({ token }: { token: string }) {
     return (
         <div className="space-y-6">
             {requests.map((request) => (
-                <RequestCard 
-                    key={request._id} 
+                <RequestCard
+                    key={request._id}
                     request={request}
                     product={products[request.product_id._id]}
-                    token={token} 
+                    token={token}
                 />
             ))}
         </div>
