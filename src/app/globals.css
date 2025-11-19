@@ -3,8 +3,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
+  --background: #ffffff; 
   --foreground: #171717;
+}
+
+/* Dark theme overrides: next-themes adds the `dark` class on the <html> element */
+.dark {
+  --background: #0e161e; /* requested dark background */
+  --foreground: #e9ecef; /* light foreground for contrast */
 }
 
 @theme inline {

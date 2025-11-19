@@ -161,7 +161,7 @@ export default function ProductDetailClient({ product, isAdmin, isStaff, token }
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="fixed bottom-6 left-1/2 transform -translate-x-1/2 w-[90%] max-w-2xl sm:hidden z-40"
+            className="fixed bottom-6 left-1/2 transform -translate-x-1/2 w-[90%] max-w-2xl hidden z-40"
           >
             <div className="bg-white dark:bg-gray-800 rounded-full p-3 flex items-center justify-between shadow-lg border border-gray-200 dark:border-gray-700">
               <div>

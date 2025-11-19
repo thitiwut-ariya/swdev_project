@@ -9,11 +9,10 @@ export default async function RequestsPage() {
     const token = session?.user?.token || "";
 
     return (
-        <main className="bg-slate-50 dark:bg-gray-900 mt-18 h-[120vh]">
-            <div className="container mx-auto px-4 py-8">
+        <main className="bg-slate-50 dark:bg-gray-900 mt-18 min-h-screen">
+            <div className="container mx-auto px-4 py-8 max-w-6xl">
                 <RequestList token={token} />
             </div>
         </main>
-
     );
 }
