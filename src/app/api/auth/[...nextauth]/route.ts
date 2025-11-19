@@ -2,14 +2,6 @@ import userLogin from "@/libs/authentication/userLogin";
 import NextAuth, { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
-function sanitizeUser<T extends Record<string, any>>(user: T): T {
-  const sanitized: Record<string, any> = {};
-  for (const key in user) {
-    sanitized[key] = user[key] ?? (typeof user[key] === "string" ? "" : user[key]);
-  }
-  return sanitized as T;
-}
-
 export const authOptions: AuthOptions = {
   providers: [
     CredentialsProvider({
