@@ -28,9 +28,10 @@ interface RequestCardProps {
         stockQuantity: number;
     };
     token: string;
+    onChange?: () => void;
 }
 
-export default function RequestCard({ request, product, token }: RequestCardProps) {
+export default function RequestCard({ request, product, token,onChange }: RequestCardProps) {
     const isStockOut = request.transactionType === "stockOut";
 
     // Use product data from props, fallback to request's product_id
@@ -120,18 +121,23 @@ export default function RequestCard({ request, product, token }: RequestCardProp
 
                 {/* Action Buttons */}
                 <div className="flex flex-row lg:flex-col gap-3 pt-4 lg:pt-10 lg:ml-auto w-full lg:w-auto justify-end">
-                    <EditRequestButton
-                        requestId={request._id}
-                        initialData={{
-                            transactionDate: request.transactionDate,
-                            transactionType: request.transactionType,
-                            itemAmount: request.itemAmount,
-                            productId: request.product_id._id,
-                        }}
-                        token={token}
-                        productAmount={stockQuantity}
-                    />
-                    <DeleteRequestButton requestId={request._id} token={token} />
+                <EditRequestButton
+                    requestId={request._id}
+                    initialData={{
+                        transactionDate: request.transactionDate,
+                        transactionType: request.transactionType,
+                        itemAmount: request.itemAmount,
+                        productId: request.product_id._id,
+                    }}
+                    token={token}
+                    productAmount={stockQuantity}
+                    onSuccess={onChange}   // ✅ เรียก onChange หลัง edit
+                />
+                <DeleteRequestButton
+                    requestId={request._id}
+                    token={token}
+                    onSuccess={onChange}   // ✅ เรียก onChange หลัง delete
+                />
                 </div>
             </div>
         </div>

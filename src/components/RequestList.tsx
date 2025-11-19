@@ -35,40 +35,50 @@ export default function RequestsList({ token }: { token: string }) {
     const [products, setProducts] = useState<Record<string, Product>>({});
     const [loading, setLoading] = useState(true);
 
+    const fetchData = async (opts?: { skipLoading?: boolean }) => {
+        const skipLoading = opts?.skipLoading ?? false;
+
+        if (!skipLoading) setLoading(true);
+
+        try {
+            // Fetch all requests
+            const requestsData = await getRequests(token);
+            const fetchedRequests = requestsData.data || [];
+            setRequests(fetchedRequests);
+
+            // Get unique product IDs
+            const productIds = [
+                ...new Set(
+                    fetchedRequests.map((req: Request) => req.product_id._id)
+                ),
+            ];
+
+            // Fetch all products in parallel
+            const productPromises = productIds
+                .filter((id): id is string => !!id)
+                .map((id) => getProductById(id));
+            const productResults = await Promise.all(productPromises);
+
+            // Create a map of product ID to product data
+            const productsMap: Record<string, Product> = {};
+            productResults.forEach((result) => {
+                if (result.data) {
+                    productsMap[result.data._id] = result.data;
+                }
+            });
+
+            setProducts(productsMap);
+        } catch (error) {
+            console.error("Error fetching data:", error);
+            toast.error("Failed to load requests");
+        } finally {
+            if (!skipLoading) setLoading(false);
+        }
+    };
+
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                // Fetch all requests
-                const requestsData = await getRequests(token);
-                const fetchedRequests = requestsData.data || [];
-                setRequests(fetchedRequests);
-
-                // Get unique product IDs
-                const productIds = [...new Set(fetchedRequests.map((req: Request) => req.product_id._id))];
-
-                // Fetch all products in parallel
-                const productPromises = productIds.filter((id): id is string => !!id).map(id => getProductById(id));
-                const productResults = await Promise.all(productPromises);
-
-                // Create a map of product ID to product data
-                const productsMap: Record<string, Product> = {};
-                productResults.forEach((result) => {
-                    if (result.data) {
-                        productsMap[result.data._id] = result.data;
-                    }
-                });
-
-                setProducts(productsMap);
-            } catch (error) {
-                console.error("Error fetching data:", error);
-                toast.error("Failed to load requests");
-            } finally {
-                setLoading(false);
-            }
-        };
-
         fetchData();
-    }, [token]);
+    }, [token]); // token เปลี่ยนค่อยดึงใหม่
 
     if (loading) {
         return (
@@ -93,12 +103,16 @@ export default function RequestsList({ token }: { token: string }) {
     return (
         <div className="space-y-6">
             {requests.map((request) => (
-                <RequestCard
-                    key={request._id}
-                    request={request}
-                    product={products[request.product_id._id]}
-                    token={token}
-                />
+<RequestCard
+  key={request._id}
+  request={request}
+  product={products[request.product_id._id]}
+  token={token}
+  onChange={() => {
+      // ครอบใน {} ให้เป็นฟังก์ชันที่ return void
+      fetchData({ skipLoading: true });
+  }}
+/>
             ))}
         </div>
     );

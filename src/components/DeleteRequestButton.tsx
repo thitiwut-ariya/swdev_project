@@ -8,9 +8,10 @@ import deleteRequest from "@/libs/requests/deleteRequest";
 interface DeleteRequestButtonProps {
     requestId: string;
     token: string;
+    onSuccess?: () => void; 
 }
 
-export default function DeleteRequestButton({ requestId, token }: DeleteRequestButtonProps) {
+export default function DeleteRequestButton({ requestId, token, onSuccess }: DeleteRequestButtonProps) {
     const [loading, setLoading] = useState(false);
     const router = useRouter();
 
@@ -22,6 +23,7 @@ export default function DeleteRequestButton({ requestId, token }: DeleteRequestB
             await deleteRequest(requestId, token);
             router.refresh();
             toast.success("Request deleted successfully");
+            onSuccess?.();   // ✅ แจ้ง parent ให้ refetch
         } catch (error) {
             console.error("Error deleting request:", error);
             toast.error("Failed to delete request");

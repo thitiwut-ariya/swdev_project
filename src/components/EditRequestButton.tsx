@@ -15,9 +15,10 @@ interface EditRequestButtonProps {
     };
     token: string;
     productAmount: number;
+    onSuccess?: () => void;
 }
 
-export default function EditRequestButton({ requestId, initialData, token, productAmount }: EditRequestButtonProps) {
+export default function EditRequestButton({ requestId, initialData, token, productAmount, onSuccess }: EditRequestButtonProps) {
     const [showModal, setShowModal] = useState(false);
     const [loading, setLoading] = useState(false);
     const router = useRouter();
@@ -62,6 +63,7 @@ export default function EditRequestButton({ requestId, initialData, token, produ
             setShowModal(false);
             router.refresh();
             toast.success("Request updated successfully");
+                        onSuccess?.();
         } catch (error) {
             console.error("Error updating request:", error);
             toast.error("Failed to update request");
