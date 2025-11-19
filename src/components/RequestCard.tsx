@@ -40,11 +40,10 @@ export default function RequestCard({ request, product, token }: RequestCardProp
     const stockQuantity = product?.stockQuantity ?? request.product_id.stockQuantity;
 
     return (
-        <div className={`rounded-3xl p-6 shadow-lg relative ${
-            isStockOut 
-                ? 'bg-gradient-to-br from-red-300 to-red-400' 
-                : 'bg-gradient-to-br from-green-300 to-green-400'
-        }`}>
+        <div className={`rounded-3xl p-6 shadow-lg relative ${isStockOut
+            ? 'bg-gradient-to-br from-red-300 to-red-400'
+            : 'bg-gradient-to-br from-green-300 to-green-400'
+            }`}>
             {/* Stock Type Badge */}
             <div className="absolute top-6 right-6">
                 <span className="bg-white px-4 py-2 rounded-full text-sm font-semibold text-gray-800">
@@ -55,8 +54,8 @@ export default function RequestCard({ request, product, token }: RequestCardProp
             <div className="flex items-center gap-8">
                 {/* Product Image */}
                 <div className="flex-shrink-0">
-                    <Image 
-                        src={productPicture} 
+                    <Image
+                        src={productPicture}
                         alt={productName}
                         width={150}
                         height={150}
@@ -65,7 +64,7 @@ export default function RequestCard({ request, product, token }: RequestCardProp
                 </div>
 
                 {/* Request Section */}
-                <div className="flex-grow">
+                <div className="flex-col w-[420px]">
                     <h3 className="text-3xl font-bold text-gray-900 mb-1">Request</h3>
                     <p className="text-sm text-gray-700">request id: {request._id}</p>
                     <p className="text-sm text-gray-700 mb-4">date: {request.transactionDate}</p>
@@ -85,7 +84,8 @@ export default function RequestCard({ request, product, token }: RequestCardProp
 
                 {/* SKU Section */}
                 <div className="flex-grow">
-                    <h3 className="text-3xl font-bold text-gray-900 mb-1">SKU</h3>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-1">{product?.name}</h3>
+                    <p className="text-sm text-gray-700">sku: {request.product_id.sku}</p>
                     <p className="text-sm text-gray-700 mb-4">product id: {request.product_id._id}</p>
 
                     <div className="bg-white rounded-xl px-4 py-3 shadow inline-block">
@@ -95,8 +95,8 @@ export default function RequestCard({ request, product, token }: RequestCardProp
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-col gap-3 ml-auto">
-                    <EditRequestButton 
+                <div className="flex flex-col gap-3 pt-10 ml-auto">
+                    <EditRequestButton
                         requestId={request._id}
                         initialData={{
                             transactionDate: request.transactionDate,
@@ -107,7 +107,7 @@ export default function RequestCard({ request, product, token }: RequestCardProp
                         token={token}
                         productAmount={stockQuantity}
                     />
-                    <DeleteRequestButton 
+                    <DeleteRequestButton
                         requestId={request._id}
                         token={token}
                     />

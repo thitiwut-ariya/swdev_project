@@ -31,6 +31,7 @@ export default function LoginPage() {
 
         if (res?.error) {
             setError(res.error);
+            toast.error(res.error)
         } else {
             window.dispatchEvent(new Event("auth-change"));
             router.push("/");
