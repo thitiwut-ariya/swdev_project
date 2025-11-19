@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "../../interfaces";
 import EditProductButton from "./EditProductButton";
 import RequestStockButton from "./RequestStockButton";
+import DeleteProductButton from "./DeleteProducButton";
 
 export default function ProductDetailClient({ product, isAdmin, isStaff, token }: { product: Product, isAdmin: boolean, isStaff: boolean, token: string }) {
   // Lightbox / modal state
@@ -61,8 +62,6 @@ export default function ProductDetailClient({ product, isAdmin, isStaff, token }
     );
   }
 
-  const lowStock = product.stockQuantity <= 5; // customizable
-
   return (
     <main className="bg-slate-50 dark:bg-gray-900 min-h-screen mt-18 py-12 px-4">
       <motion.div
@@ -95,12 +94,12 @@ export default function ProductDetailClient({ product, isAdmin, isStaff, token }
             {/* Right: Details */}
             <div className="md:w-1/2 p-8 flex flex-col justify-between">
               <div>
-                {/* <div className="grid grid-cols-2 gap-3 mt-3">
+                <div className="grid grid-cols-2 gap-3 mt-3">
                   <h1 className="text-3xl font-extrabold text-amber-600 dark:text-cyan-300 mb-2">{product.name}</h1>
                   {isAdmin && (
                     <DeleteProductButton token={token} id={product.id} />
-                  )}                 
-                </div> */}
+                  )}
+                </div>
 
                 <h1 className="text-3xl font-extrabold text-amber-600 dark:text-cyan-300 mb-2">{product.name}</h1>
                 <p className="text-md text-gray-500 dark:text-gray-400 mb-6">{product.category} • <span className="font-medium text-gray-700 dark:text-gray-200">{product.sku}</span></p>

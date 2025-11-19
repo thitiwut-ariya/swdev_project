@@ -17,12 +17,33 @@ export default function LoginPage() {
         }
     }, [status, router]);
 
-    const handleLogin = async () => {
-        if (!email || !password) {
-            toast.error("Please fill out every field.")
-            setError("Please fill out every field.")
-            return
+    function validateUserInput(email: string, password: string) {
+        const errors: Record<string, string> = {};
+
+        const emailRegex =
+            /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+        if (!email?.trim()) {
+            errors.email = "Please add an email";
+        } else if (!emailRegex.test(email)) {
+            errors.email = "Please add a valid email";
         }
+
+        if (!password) {
+            errors.password = "Please add a password";
+        } else if (password.length < 6) {
+            errors.password = "Password must be at least 6 characters";
+        }
+
+        return errors;
+    }
+
+    const handleLogin = async () => {
+        const errors = validateUserInput(email, password)
+        if (Object.keys(errors).length > 0) {
+            setError(errors.name || errors.email || errors.tel || errors.role || errors.password || "Invalid input");
+            return;
+        }
+
         const res = await signIn("credentials", {
             redirect: false,
             email,

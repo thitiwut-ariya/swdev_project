@@ -13,7 +13,8 @@ export default async function userLogin(userEmail: string, userPassword: string)
 
     if (!response.ok) {
         const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.message || `Login failed with status ${response.status}`);
+        return errorData
+        // throw new Error(errorData?.message || `Login failed with status ${response.status}`);
     }
 
     return await response.json()

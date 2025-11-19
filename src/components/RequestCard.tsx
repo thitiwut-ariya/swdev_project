@@ -36,7 +36,6 @@ export default function RequestCard({ request, product, token }: RequestCardProp
     // Use product data from props, fallback to request's product_id
     const productName = product?.name || "Product";
     const productPicture = product?.picture || request.product_id.picture;
-    const productSku = product?.sku || request.product_id.sku;
     const stockQuantity = product?.stockQuantity ?? request.product_id.stockQuantity;
 
     return (

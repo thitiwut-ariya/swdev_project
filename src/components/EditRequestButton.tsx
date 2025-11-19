@@ -41,7 +41,7 @@ export default function EditRequestButton({ requestId, initialData, token, produ
         if (form.itemAmount <= 0) {
             toast.error("Item amount must be greater than 0");
             return;
-        }else if (form.transactionType === "stockOut" && ((form.itemAmount > productAmount)|| (form.itemAmount > 50))) {
+        } else if (form.transactionType === "stockOut" && ((form.itemAmount > productAmount) || (form.itemAmount > 50))) {
             toast.error("Stock Out amount exceeds available stock or limit of 50 items");
             return;
         }
@@ -84,8 +84,8 @@ export default function EditRequestButton({ requestId, initialData, token, produ
                                 <label className="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
                                     Transaction Type
                                 </label>
-                                <select 
-                                    name="transactionType" 
+                                <select
+                                    name="transactionType"
                                     value={form.transactionType}
                                     className={inputStyle}
                                     onChange={handleChange}
@@ -100,9 +100,9 @@ export default function EditRequestButton({ requestId, initialData, token, produ
                                 <label className="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
                                     Item Amount
                                 </label>
-                                <input 
-                                    name="itemAmount" 
-                                    type="number" 
+                                <input
+                                    name="itemAmount"
+                                    type="number"
                                     value={form.itemAmount}
                                     className={inputStyle}
                                     onChange={handleChange}
@@ -115,9 +115,9 @@ export default function EditRequestButton({ requestId, initialData, token, produ
                                 <label className="block text-gray-700 dark:text-gray-300 mb-2 font-medium">
                                     Transaction Date
                                 </label>
-                                <input 
-                                    name="transactionDate" 
-                                    type="date" 
+                                <input
+                                    name="transactionDate"
+                                    type="date"
                                     value={form.transactionDate}
                                     className={inputStyle}
                                     onChange={handleChange}
@@ -127,16 +127,16 @@ export default function EditRequestButton({ requestId, initialData, token, produ
 
                         {/* BUTTONS */}
                         <div className="flex justify-end gap-4 mt-6">
-                            <button 
-                                onClick={() => setShowModal(false)} 
+                            <button
+                                onClick={() => setShowModal(false)}
                                 className="px-5 py-2 rounded-xl bg-gray-500 text-white hover:bg-red-500"
                                 disabled={loading}
                             >
                                 Cancel
                             </button>
 
-                            <button 
-                                onClick={handleSubmit} 
+                            <button
+                                onClick={handleSubmit}
                                 className="px-5 py-2 rounded-xl bg-amber-500 dark:bg-cyan-500 hover:bg-amber-600 dark:hover:bg-cyan-400 text-white font-semibold disabled:opacity-50"
                                 disabled={loading}
                             >

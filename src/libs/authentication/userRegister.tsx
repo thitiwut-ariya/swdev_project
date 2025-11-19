@@ -16,7 +16,10 @@ export default async function userRegister(userName: string, userEmail: string, 
 
     if (!response.ok) {
         const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.message || `Register failed with status ${response.status}`);
+
+        return {
+            error: errorData?.message || errorData?.error || "Registration failed"
+        };
     }
 
     return await response.json()

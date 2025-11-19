@@ -5,6 +5,7 @@ import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { signIn, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export default function RegisterPage() {
     const [name, setName] = useState("");
@@ -22,16 +23,53 @@ export default function RegisterPage() {
         }
     }, [status, router]);
 
+    function validateUserInput(name: string, email: string, tel: string, role: string, password: string) {
+        const errors: Record<string, string> = {};
+
+        if (!name?.trim()) {
+            errors.name = "Please add a name";
+        }
+
+        const emailRegex =
+            /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+        if (!email?.trim()) {
+            errors.email = "Please add an email";
+        } else if (!emailRegex.test(email)) {
+            errors.email = "Please add a valid email";
+        }
+
+        const telRegex = /^[0-9]{10}$/;
+        if (!tel?.trim()) {
+            errors.tel = "Please add a telephone number";
+        } else if (!telRegex.test(tel)) {
+            errors.tel = "Telephone number must be 10 digits";
+        }
+
+        if (!["staff", "admin"].includes(role)) {
+            errors.role = "Invalid role";
+        }
+
+        if (!password) {
+            errors.password = "Please add a password";
+        } else if (password.length < 6) {
+            errors.password = "Password must be at least 6 characters";
+        }
+
+        return errors;
+    }
+
     const handleRegister = async () => {
-        if (!name || !email || !tel || !role || !password) {
-            setError("Please fill out every field.")
-            return
+        const errors = validateUserInput(name, email, tel, role, password)
+        if (Object.keys(errors).length > 0) {
+            setError(errors.name || errors.email || errors.tel || errors.role || errors.password || "Invalid input");
+            return;
         }
 
         const res = await userRegister(name, email, tel, role, password);
 
         if (res?.error) {
             setError(res.error);
+            toast.error(res.error)
         } else {
             window.dispatchEvent(new Event("auth-change"));
             router.push("/");

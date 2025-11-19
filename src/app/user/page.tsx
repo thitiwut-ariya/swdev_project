@@ -1,9 +1,16 @@
-import Link from "next/link";
+import ProfileDetailClient from "@/components/ProfileDetailClient";
+import getUser from "@/libs/authentication/getUser";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../api/auth/[...nextauth]/route";
 
-export default function UserPage() {
+export default async function UserPage() {
+
+    const session = await getServerSession(authOptions)
+    if (!session) return;
+    const user = await getUser(session?.user.token)
+    console.log(user)
+
     return (
-        <main className="bg-slate-50 dark:bg-gray-900 mt-18 h-[120vh]">
-            
-        </main>
+        <ProfileDetailClient name={user.data.name} email={user.data.email} tel={user.data.tel} role={user.data.role} />
     );
 }
