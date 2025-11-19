@@ -62,6 +62,7 @@ export default function RegisterPage() {
         const errors = validateUserInput(name, email, tel, role, password)
         if (Object.keys(errors).length > 0) {
             setError(errors.name || errors.email || errors.tel || errors.role || errors.password || "Invalid input");
+            toast.error(errors.name || errors.email || errors.tel || errors.role || errors.password || "Invalid input");
             return;
         }
 

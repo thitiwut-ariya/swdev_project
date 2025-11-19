@@ -7,7 +7,7 @@ import { Session } from "next-auth";
 import { useState, useEffect } from "react";
 import { Product, ProductJson } from "../../interfaces";
 
-export default function ProductClient({ initialProducts, session }: { initialProducts: ProductJson, session: Session | null }) {
+export default function ProductClient({ initialProducts, session, isAdmin }: { initialProducts: ProductJson, session: Session | null, isAdmin: boolean }) {
     const [products, setProducts] = useState<Product[]>(initialProducts.data);
     const [search, setSearch] = useState("");
     const [filteredProducts, setFilteredProducts] = useState<Product[]>(initialProducts.data);
@@ -51,7 +51,7 @@ export default function ProductClient({ initialProducts, session }: { initialPro
                 >
                     Search
                 </button>
-                {session?.user?.token ? <AddProductButton token={session.user.token} /> : <div className="px-5 py-3 ml-auto mr-8"></div>}
+                {session?.user?.token && isAdmin ? <AddProductButton token={session.user.token} /> : <div className="px-5 py-3 ml-auto mr-8"></div>}
             </div>
 
             <ProductGrid products={filteredProducts} />
